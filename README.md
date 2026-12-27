@@ -1,5 +1,11 @@
 # 🔍 GPT Image Recognition - Contador de Latas y Botellas
 
+**Prueba inicial / First run** · [Configuración](config.py) · [Servidor local](app.py) · [Servidor HTTPS](app_https.py)
+
+Con el entorno configurado, ejecuta `python app.py` y abre [la carga de archivos](http://127.0.0.1:5000/upload). Prueba una foto propia con una lata y dos botellas. Compara los conteos con el inventario real antes de probar objetos parcialmente ocultos.
+
+Both entry points use `OPENAI_MODEL` (default `gpt-4o-mini`) for the SDK and HTTP fallback. Choose an image-capable model available to your account. An analysis sends the image to the configured OpenAI endpoint and can incur API charges. Use only images you have permission to share. An error response is not a zero count.
+
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Flask](https://img.shields.io/badge/Flask-2.3+-green.svg)](https://flask.palletsprojects.com/)
 [![OpenAI](https://img.shields.io/badge/OpenAI-GPT%20Vision-orange.svg)](https://openai.com/)
