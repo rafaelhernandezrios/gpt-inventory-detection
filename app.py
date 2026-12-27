@@ -32,7 +32,7 @@ def analyze_image_with_gpt(image_base64):
         client = OpenAI(api_key=Config.OPENAI_API_KEY)
         
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=Config.OPENAI_MODEL,
             messages=[
                 {
                     "role": "user",
@@ -93,7 +93,7 @@ def analyze_image_with_requests(image_base64):
     }
     
     payload = {
-        "model": "gpt-4-vision-preview",
+        "model": Config.OPENAI_MODEL,
         "messages": [
             {
                 "role": "user",
@@ -115,7 +115,7 @@ def analyze_image_with_requests(image_base64):
     }
     
     try:
-        response = requests.post(Config.OPENAI_API_URL, headers=headers, json=payload)
+        response = requests.post(Config.OPENAI_API_URL, headers=headers, json=payload, timeout=45)
         response.raise_for_status()
         
         result = response.json()
